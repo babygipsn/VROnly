@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "gradlew build",
+      "type": "shell",
+      "command": ".\\gradlew.bat build",
+      "group": "build",
+      "problemMatcher": "$javac"
+    },
+    {
+      "label": "gradlew runServer",
+      "type": "shell",
+      "command": ".\\gradlew.bat runServer",
+      "group": "test",
+      "problemMatcher": "$javac"
+    }
+  ]
+}

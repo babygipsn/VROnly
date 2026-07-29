@@ -1,0 +1,16 @@
+.gradle/
+build/
+run/
+out/
+.tmp/
+*.log
+*.class
+*.jar
+*.zip
+!gradle/wrapper/gradle-wrapper.jar
+
+.idea/
+*.iml
+.vscode/.fabric/
+
+config/vronly.json

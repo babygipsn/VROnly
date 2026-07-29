@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Minecraft Server",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "net.fabricmc.devlaunchinjector.Main",
+      "cwd": "${workspaceFolder}/run",
+      "console": "integratedTerminal",
+      "preLaunchTask": "gradlew runServer"
+    }
+  ]
+}
