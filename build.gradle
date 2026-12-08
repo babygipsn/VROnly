@@ -1,0 +1,101 @@
+plugins {
+    id "fabric-loom" version "${loom_version}"
+    id "maven-publish"
+}
+
+def modVersion = project.findProperty("mod_version") ?: "1.0.0"
+def modGroup = project.findProperty("mod_group") ?: "dev.babygipsn"
+def archivesBaseName = project.findProperty("archives_base_name") ?: "vronly"
+def minecraftVersion = project.findProperty("minecraft_version") ?: "1.21.1"
+def loaderVersion = project.findProperty("loader_version") ?: "0.19.3"
+def fabricApiVersion = project.findProperty("fabric_api_version") ?: "0.116.10+1.21.1"
+def vivecraftVersion = project.findProperty("vivecraft_version") ?: "1.21.1-1.3.13-fabric"
+def javaVersion = Integer.parseInt((project.findProperty("java_version") ?: "21").toString())
+
+version = modVersion
+group = modGroup
+
+base {
+    archivesName = archivesBaseName
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        vronly {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+
+    modCompileOnly "maven.modrinth:vivecraft:${vivecraftVersion}"
+    modLocalRuntime "maven.modrinth:vivecraft:${vivecraftVersion}"
+
+    testImplementation platform("org.junit:junit-bom:5.10.2")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
+}
+
+processResources {
+    inputs.property "version", version
+    inputs.property "minecraft_version", minecraftVersion
+    inputs.property "loader_version", loaderVersion
+    inputs.property "java_version", javaVersion
+
+    filesMatching("fabric.mod.json") {
+        expand(
+            "version": version,
+            "minecraft_version": minecraftVersion,
+            "loader_version": loaderVersion,
+            "java_version": javaVersion
+        )
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = javaVersion
+    options.encoding = "UTF-8"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
+    }
+    withSourcesJar()
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.mod_id}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+}

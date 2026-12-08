@@ -1,0 +1,8 @@
+{
+  "commands.vronly.reload.success": "VROnly configuration reloaded.",
+  "commands.vrcheck.header": "VROnly status",
+  "commands.vrcheck.player": "Player: %s",
+  "commands.vrcheck.provider": "VR provider: %s",
+  "commands.vrcheck.detected": "Detected: %s",
+  "commands.vrcheck.connection": "Connection status: %s"
+}

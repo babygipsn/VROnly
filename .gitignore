@@ -14,3 +14,7 @@ out/
 .vscode/.fabric/
 
 config/vronly.json
+bin/
+data/minecraft/
+assets/minecraft/
+data/.mcassetsroot

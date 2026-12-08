@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "vronly",
+  "version": "${version}",
+  "name": "VROnly",
+  "description": "Server-side Fabric gatekeeper that only allows verified VR players, initially through Vivecraft.",
+  "authors": [
+    "babygipsn"
+  ],
+  "contributors": [
+    "babygipsn"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/vronly",
+    "sources": "https://github.com/babygipsn/VROnly",
+    "issues": "https://github.com/babygipsn/VROnly/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/vronly/icon/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "dev.babygipsn.vronly.VROnlyMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version}",
+    "fabric-api": "*",
+    "java": ">=${java_version}"
+  },
+  "suggests": {
+    "vivecraft": ">=1.21.11-1.3.13",
+    "fabric-permissions-api-v0": "*"
+  },
+  "custom": {
+    "modrinth": {
+      "tags": [
+        "fabric",
+        "server",
+        "utility",
+        "vr",
+        "vivecraft",
+        "multiplayer"
+      ]
+    }
+  }
+}
